@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TGrade | 카드 등급·진위 분석과 도감, 거래</title>
+<meta name="description" content="포켓몬 TCG 카드의 예상 등급과 진위 여부를 확인하고 도감으로 관리하는 서비스">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><a class="logo" href="index.html">T<span>Grade</span></a><nav id="nav" aria-label="주요 메뉴"><a href="index.html#analysis">등급 분석</a><a href="index.html#dex">도감</a><a href="index.html#trust">거래 신뢰</a><a href="contact.html">문의</a></nav><button id="themeBtn" class="icon-btn" aria-label="다크모드 전환"><i data-lucide="moon" class="i-moon"></i><i data-lucide="sun" class="i-sun"></i></button><button id="menuBtn" class="icon-btn menu-btn" aria-label="메뉴 열기" aria-expanded="false"><i data-lucide="menu"></i></button></header>
+<main>
+<section class="hero" data-aos="fade-up">
+  <div class="hero-text">
+    <h1>감정 맡기기 전에,<br>내 카드 등급부터 확인하세요</h1>
+    <p>카드 사진을 올리면 예상 등급과 진위 여부를 알려주고, 결과는 내 도감에 쌓입니다.</p>
+    <div class="btn-row"><a class="btn primary" href="#analysis">카드 올리고 분석하기</a><a class="btn" href="#dex">도감 둘러보기</a></div>
+  </div>
+  <div class="slab" aria-hidden="true">
+    <div class="slab-label"><b>TGrade</b><span>예상 등급</span><strong>9</strong></div>
+    <div class="slab-card"><i>★</i><p>샘플 카드</p></div>
+  </div>
+</section>
+
+<section id="analysis" class="section">
+  <h2 data-aos="fade-up">예상 등급·진위 분석</h2>
+  <p class="lead" data-aos="fade-up">사진 한 장으로 세 단계가 끝납니다. (콘셉트 시연이며 실제 분석은 동작하지 않습니다)</p>
+  <ol class="steps">
+    <li data-aos="fade-up"><h3><i data-lucide="upload"></i>이미지 업로드</h3><p>카드 앞면과 뒷면을 촬영해 올립니다.</p></li>
+    <li data-aos="fade-up" data-aos-delay="120"><h3><i data-lucide="scan-search"></i>이미지 분석</h3><p>센터링, 모서리, 표면 상태를 살펴봅니다.</p></li>
+    <li data-aos="fade-up" data-aos-delay="240"><h3><i data-lucide="badge-check"></i>결과 확인</h3><p>예상 등급과 가품 의심 여부를 한 번에 봅니다.</p></li>
+  </ol>
+</section>
+
+<section id="dex" class="section alt">
+  <h2 data-aos="fade-up">내 도감과 수집률</h2>
+  <p class="lead" data-aos="fade-up">팩을 고르고 카드를 누르면 카드 정보를 볼 수 있습니다. 미보유 카드도 확인할 수 있습니다. (샘플 데이터)</p>
+  <div class="series-tabs" id="seriesTabs" role="tablist" aria-label="세대 선택"></div>
+  <div class="pack-tabs" id="packTabs" role="tablist" aria-label="팩 선택"></div>
+  <div class="gauge-wrap" id="gaugeBlock"><div class="gauge-text"><span id="packName">수집률</span><strong id="gaugeNum">0 / 0</strong></div><div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="gauge"><div id="gaugeBar"></div></div></div>
+  <div id="hlBlock"><h3 class="sub-title"><i data-lucide="sparkles"></i>RR 이상 하이라이트</h3>
+  <div class="swiper hl-swiper" id="hlSwiper"><div class="swiper-wrapper" id="hlWrap"></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div></div>
+  <h3 class="sub-title" id="listTitle"></h3>
+  <div class="search-row"><label class="search-box"><i data-lucide="search"></i><input type="search" id="searchInput" placeholder="카드 이름 검색 (예: 피카츄)" aria-label="카드 이름 검색"></label><span id="resultCount"></span></div>
+  <div class="dex-grid" id="dexGrid" role="tabpanel"></div>
+</section>
+
+<section id="trust" class="section">
+  <h2 data-aos="fade-up">거래할 때 믿을 수 있는 정보</h2>
+  <p class="lead" data-aos="fade-up">판매 카드의 분석 결과와 판매자의 도감 현황을 함께 볼 수 있습니다. (뱃지는 예시)</p>
+  <div class="swiper trust-swiper" id="trustSwiper" data-aos="fade-up">
+    <div class="swiper-wrapper">
+      <article class="swiper-slide"><span class="badge ok"><i data-lucide="shield-check"></i>진위 양호</span><h3>분석 결과 공개</h3><p>예상 등급과 진위 판단을 거래 글에서 바로 확인합니다.</p></article>
+      <article class="swiper-slide"><span class="badge warn"><i data-lucide="triangle-alert"></i>가품 의심</span><h3>의심 카드 표시</h3><p>의심되는 카드는 눈에 띄게 표시해 실수를 줄입니다.</p></article>
+      <article class="swiper-slide"><span class="badge info"><i data-lucide="library"></i>도감 52%</span><h3>판매자 도감 현황</h3><p>꾸준히 수집한 사용자인지 도감 현황으로 가늠합니다.</p></article>
+    </div>
+    <div class="swiper-pagination trust-pg"></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><div><a href="index.html">홈</a><a href="contact.html">문의</a></div><p>© 2026 TGrade. 웹개발 기말 프로젝트 · 카드 데이터와 이미지 출처: 포켓몬코리아 공식 홈페이지 (학습용 시연)</p></footer>
+<div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden><div class="modal-box"><button class="close" data-close aria-label="닫기"><i data-lucide="x"></i></button><div class="modal-thumb-wrap"><div class="thumb modal-thumb" id="cmThumb"></div><button type="button" class="heart" id="cmHeart" aria-pressed="false"></button></div><p class="hint" id="cmHint">카드를 누르면 크게 보고 움직여 볼 수 있어요</p><h3 id="cmTitle"></h3><dl id="cmBody"></dl><button class="btn primary" data-close>확인</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
