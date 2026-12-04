@@ -77,18 +77,18 @@ AI를 활용하여 서비스의 전체적인 배치와 주요 섹션의 구성�
 ### 3. 초기 디자인 샘플
 
 #### 3.1 메인 페이지
-![AI 초기 디자인 - 메인 페이지](sample/home.png)
+![AI 초기 디자인 - 메인 페이지](img/home.png)
 
 #### 3.2 등급 분석 섹션
-![AI 초기 디자인 - 등급 분석](sample/analysis.png)
+![AI 초기 디자인 - 등급 분석](img/analysis.png)
 
 #### 3.3 카드 도감 섹션
-![AI 초기 디자인 - 카드 도감 하이라이트](sample/dex_highlight.png)
-![AI 초기 디자인 - 카드 도감](sample/dex.png)
-![AI 초기 디자인 - 카드 도감 검색](sample/dex_search.png)
+![AI 초기 디자인 - 카드 도감 하이라이트](img/dex_highlight.png)
+![AI 초기 디자인 - 카드 도감](img/dex.png)
+![AI 초기 디자인 - 카드 도감 검색](img/dex_search.png)
 
 #### 3.4 거래 신뢰 섹션
-![AI 초기 디자인 - 거래 신뢰](sample/trust_trade.png)
+![AI 초기 디자인 - 거래 신뢰](img/trust_trade.png)
 
 ### 4. 초기 디자인 검토
 초기 디자인을 검토한 결과, 전체적인 배치와 시각적 구성은 서비스의 방향성을 파악하는 데 유용했으나 다음과 같은 개선점이 확인되었다.
