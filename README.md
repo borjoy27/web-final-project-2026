@@ -68,21 +68,21 @@ AI를 활용하여 서비스의 전체적인 레이아웃과 주요 섹션의 �
 
 ### 3.1 메인 페이지
 
-![AI 초기 디자인 - 메인 페이지]("C:\Users\Joy\Documents\GitHub\webdev-final-2026\sample\home.png")
+![AI 초기 디자인 - 메인 페이지](sample/home.png)
 
 ### 3.2 등급 분석 섹션
 
-![AI 초기 디자인 - 등급 분석]("C:\Users\Joy\Documents\GitHub\webdev-final-2026\sample\analysis.png")
+![AI 초기 디자인 - 등급 분석](sample/analysis.png)
 
 ### 3.3 카드 도감 섹션
 
-![AI 초기 디자인 - 카드 도감_하이라이트]("C:\Users\Joy\Documents\GitHub\webdev-final-2026\sample\dex_highlight.png")
-![AI 초기 디자인 - 카드 도감]("C:\Users\Joy\Documents\GitHub\webdev-final-2026\sample\dex.png")
-![AI 초기 디자인 - 카드 도감 검색]("C:\Users\Joy\Documents\GitHub\webdev-final-2026\sample\dex_search.png")
+![AI 초기 디자인 - 카드 도감_하이라이트](sample/dex_highlight.png)
+![AI 초기 디자인 - 카드 도감](sample/dex.png)
+![AI 초기 디자인 - 카드 도감 검색](sample/dex_search.png)
 
 ### 3.4 거래 신뢰 섹션
 
-![AI 초기 디자인 - 거래 신뢰]("C:\Users\Joy\Documents\GitHub\webdev-final-2026\sample\trust_trade.png")
+![AI 초기 디자인 - 거래 신뢰](sample/trust_trade.png)
 
 ## 4. 초기 디자인 검토
 
