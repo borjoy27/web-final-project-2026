@@ -10,28 +10,51 @@
 <body>
     <header class="site-header">
         <div class="header-container">
-            <div class="header-mid">
-                <a href="/" class="logo">TGrade</a>
-                <nav class="main-nav" aria-label="주요 메뉴">
-                    <ul>
-                        <li><a href="#analyze">등급·진위 분석</a></li>
-                        <li><a href="#pokedex">도감</a></li>    
-                        <li><a href="#market">거래소</a></li>
-                        <li><a href="contact.html">문의</a></li>
-                    </ul>
-                </nav>
+            <div class="header-left">
+                <a href="index.html" class="logo">T<span>Grade</span></a>
             </div>
 
             <div class="header-right">
-                <button type="button" class="btn-login">로그인</button>
-                <button type="button" class="btn-signup">시작하기</button>
-                <button type=""button class="btn-mobile-menu" aria-label="메뉴 열기">☰</button>
+                <nav class="main-menu" id="nav" aria-label="주요 메뉴">
+                    <a href="#analyze">등급·진위 분석</a>
+                    <a href="#pokedex">도감</a> 
+                    <a href="#market">거래소</a>
+                    <a href="contact.html">문의</a>
+                </nav>
+
+                <button id="btn-theme" type="button" class="icon-btn" aria-label="다크모드 전환">다크모드</button>
+                <a href="#none" class="login">로그인</a>
+                <a href="#none" class="signup">시작하기</a>
+                <button id="btn-open" type="button" class="btn-mobile-menu" aria-label="메뉴 열기">☰</button>
             </div>
         </div>
     </header>
 
     <main>
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content" data-aos="fade-up">
+                    <span class="hero-badge">AI 기반 포켓몬 TCG 올인원 플랫폼</span>
 
+                    <h1 class="hero-title">
+                        감정 맡기기 전에, <br>
+                        <strong>내 카드 등급</strong>부터 확인하세요
+                    </h1>
+
+                    <p class="hero-desc">
+                        카드 사진을 올리면 예상 등급과 진위 여부를 알려주고, <br>
+                        결과는 내 도감에 쌓입니다.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button type="button" class="button-primary">카드 올리고 분석하기</button>
+                        <a href="#analyze" class="button-secondary">주요 기능 살펴보기</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual" data-aos="fade-left" data-aos-delay="200"></div>
+            </div>
+        </section>
 
     </main>
 </body>
