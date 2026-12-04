@@ -1,4 +1,4 @@
-# webdev final 2026 - TGrade
+# web-final-project-2026 - TGrade
 
 ## 1. 프로젝트 개요
 - **주제**: 진위·예상 등급 분석을 결합한 웹 기반 TCG 수집·거래 서비스
