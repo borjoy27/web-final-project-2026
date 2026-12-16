@@ -36,3 +36,31 @@ if (window.AOS) {
         disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
 }
+
+/* ── 4. 모달 열기/닫기 (도감 카드 모달, 문의 성공 모달 공통) ── */
+let lastFocus = null;                                               // 모달을 열기 전에 눌렀던 요소
+
+function openModal(modal) {
+    lastFocus = document.activeElement;
+    modal.hidden = false;                                           // hidden 속성을 빼면 화면에 나타남
+    modal.querySelector('button').focus();                          // 첫 번째 버튼(닫기)으로 포커스 이동
+}
+
+function closeModal(modal) {
+    modal.hidden = true;
+    if (typeof resetCardView === 'function') resetCardView(modal);  // dex.js 가 있을 때만 3D 보기 초기화
+    if (lastFocus) lastFocus.focus();
+}
+
+document.querySelectorAll('.modal').forEach(function (modal) {
+    modal.addEventListener('click', function (e) {
+        // 어두운 배경을 눌렀거나, data-close 가 붙은 버튼(✕, 확인)을 눌렀을 때 닫기
+        if (e.target === modal || e.target.closest('[data-close]')) closeModal(modal);
+    });
+});
+
+document.addEventListener('keydown', function (e) {                 // ESC 키로 닫기
+    if (e.key === 'Escape') {
+        document.querySelectorAll('.modal:not([hidden])').forEach(closeModal);
+    }
+});

@@ -132,3 +132,85 @@ body {
     .analysis-steps { grid-template-columns: 1fr; }
     .analysis-section, .pokedex-section, .market-section { padding: 48px 5vw; }
 }
+
+/* ===== 7. 도감 ===== */
+.pokedex-section { max-width: none; background: var(--bg-alt); }
+.pokedex-section > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.sub-title { margin: 8px auto 12px; font-size: 1.1rem; }
+
+.series-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.series-tab { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.series-tab small { color: var(--text-sub); font-weight: 500; }
+.series-tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.series-tab[aria-pressed="true"] small { color: var(--accent-ink); }
+
+.pack-swiper { margin-bottom: 20px; padding: 2px 40px; --swiper-navigation-size: 16px; --swiper-theme-color: var(--accent); }
+.pack-swiper .swiper-slide { width: auto; }
+.pack-tab { padding: 9px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-sub); font-weight: 600; white-space: nowrap; }
+.pack-tab small { margin-left: 6px; font-weight: 500; }
+.pack-tab[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.swiper-button-prev, .swiper-button-next {
+    width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text);
+}
+.pack-swiper .swiper-button-prev { left: 0; }
+.pack-swiper .swiper-button-next { right: 0; }
+.swiper-button-disabled { opacity: 0.3; pointer-events: none; }
+.swiper-button-lock { display: none; }
+
+.pokedex-gauge { margin-bottom: 24px; }
+.gauge-text { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.gauge { height: 14px; overflow: hidden; border-radius: 99px; background: var(--line); }
+#gaugeBar { width: 0; height: 100%; background: linear-gradient(90deg, var(--ok), var(--accent)); transition: width 0.9s ease; }
+
+.hl-swiper { margin-bottom: 28px; padding: 4px 2px 8px; --swiper-navigation-size: 16px; --swiper-theme-color: var(--accent); }
+.pokedex-search { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 16px; }
+.search-box { display: flex; align-items: center; flex: 1; gap: 8px; max-width: 360px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); }
+.search-box input { flex: 1; min-width: 0; padding: 10px 0; border: 0; outline: none; background: none; }
+.search-box:focus-within { border-color: var(--focus); }
+#resultCount { color: var(--text-sub); font-size: 0.9rem; }
+
+.dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; }
+.empty { grid-column: 1 / -1; padding: 24px 0; color: var(--text-sub); }
+.card-wrap { position: relative; }
+.dex-card { width: 100%; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-align: left; }
+.dex-card:hover { border-color: var(--accent); }
+.dex-card b { display: block; font-size: 0.95rem; }
+.dex-card small { color: var(--text-sub); }
+
+.thumb { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 5 / 7; margin-bottom: 8px; border-radius: 8px; color: #fff; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .ph { font-size: 1.1rem; font-weight: 700; }
+.tag-missing {
+    display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 4px 14px; border-radius: 99px; background: rgba(20, 24, 48, 0.82); color: #fff;
+    font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+}
+.thumb.missing { filter: grayscale(1) brightness(0.88); }
+.thumb.missing .tag-missing { display: block; }
+
+.heart {
+    position: absolute; top: 16px; left: 16px; z-index: 3; display: grid; place-items: center;
+    width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.9);
+    color: #7b829f; box-shadow: 0 2px 6px rgba(20, 25, 60, 0.25);
+}
+.heart:hover, .heart.on { color: #e0405a; }
+.heart.on svg { fill: currentColor; }
+
+/* 모달 (도감 카드 / 문의 성공) */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(10, 14, 35, 0.6); }
+.modal-box { position: relative; width: min(420px, 100%); max-height: 90vh; overflow-y: auto; padding: 28px; border-radius: 18px; background: var(--surface); animation: pop 0.22s ease; }
+.modal-title { margin-bottom: 12px; padding-right: 28px; font-size: 1.3rem; }
+.modal-text { margin-bottom: 18px; color: var(--text-sub); }
+.modal-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-bottom: 20px; }
+.modal-info dt { color: var(--text-sub); }
+.modal-info dd { font-weight: 600; word-break: keep-all; }
+.close { position: absolute; top: 14px; right: 14px; border: 0; background: none; color: var(--text-sub); font-size: 1.1rem; }
+.modal-thumb-wrap { position: relative; width: fit-content; margin: 0 auto 14px; }
+.modal-thumb { width: 120px; margin: 0; cursor: zoom-in; transition: width 0.3s ease; }
+.modal-thumb-wrap .heart { top: 8px; left: 8px; }
+.hint { margin: -4px 0 14px; color: var(--text-sub); font-size: 0.85rem; text-align: center; }
+.modal-box.zoom .modal-thumb { width: min(300px, 72vw); cursor: zoom-out; }
+.modal-box.zoom .modal-info { display: none; }
+.modal-box.zoom .modal-thumb-wrap, .modal-box.zoom .hint { margin-bottom: 18px; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@media (max-width: 560px) { .pack-swiper { padding: 2px 36px; } }
