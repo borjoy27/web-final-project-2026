@@ -1,0 +1,88 @@
+/* ===== 1. 초기화(reset) ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* ===== 2. 색상 변수 =====
+   라이트 모드 값은 :root, 다크모드 값은 body.dark-mode 에서 "값만" 교체합니다.
+   (JS가 body 에 dark-mode 클래스를 붙였다 떼면 모든 색이 한 번에 바뀝니다) */
+:root {
+    --bg: #f2f4f8;
+    --bg-alt: #e6eaf2;
+    --surface: #ffffff;
+    --text: #1a2140;
+    --text-sub: #5b6485;
+    --line: #d3d9e6;
+    --accent: #e0a526;
+    --accent-ink: #1a2140;
+    --accent-text: #8a5a00;
+    --ok: #17705f;
+    --warn: #c8432e;
+    --focus: #3d5bd9;
+    --radius: 14px;
+}
+body.dark-mode {
+    --bg: #12162b;
+    --bg-alt: #191e38;
+    --surface: #202646;
+    --text: #eef0fa;
+    --text-sub: #a4abc9;
+    --line: #323a63;
+    --accent: #f0b93a;
+    --accent-ink: #1a2140;
+    --accent-text: #f0b93a;
+    --ok: #4cc9ae;
+    --warn: #ff7d66;
+    --focus: #8da2ff;
+}
+
+/* ===== 3. 기본 ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    transition: background 0.25s, color 0.25s;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== 4. 헤더 (공통) ===== */
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.header-container {
+    max-width: 1200px; margin: 0 auto; padding: 12px 5vw;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.logo { font-weight: 800; font-size: 1.4rem; }
+.logo span { color: var(--accent-text); }
+.main-menu { display: flex; gap: 22px; }
+.main-menu a { color: var(--text-sub); font-weight: 500; }
+.main-menu a:hover, .main-menu a[aria-current="page"] { color: var(--text); }
+.header-actions { display: flex; align-items: center; gap: 14px; }
+.theme-btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.85rem; }
+.login { color: var(--text-sub); font-weight: 500; }
+.signup { padding: 8px 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.btn-mobile-menu { display: none; }
+
+/* 태블릿·모바일: 메뉴를 햄버거 버튼으로 전환 */
+@media (max-width: 860px) {
+    .btn-mobile-menu {
+        display: block; width: 40px; height: 40px; border: 1px solid var(--line);
+        border-radius: 50%; background: var(--surface); font-size: 1.1rem;
+    }
+    .main-menu {
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .main-menu.open { display: flex; }
+    .main-menu a { padding: 14px 5vw; }
+    .login { display: none; }
+}
