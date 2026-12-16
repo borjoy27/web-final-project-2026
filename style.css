@@ -264,3 +264,24 @@ body {
     * { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
 }
+
+/* ===== 10. 문의하기 페이지 ===== */
+.contact-section { max-width: 1000px; margin: 0 auto; padding: 64px 5vw; }
+.contact-title { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+.contact-desc { max-width: 60ch; margin: 8px 0 32px; color: var(--text-sub); }
+.contact-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 32px; align-items: start; }
+.contact-info, .contact-form { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.contact-info h2 { margin-bottom: 12px; font-size: 1.1rem; }
+.contact-info dt { margin-top: 14px; font-weight: 700; }
+.contact-info dd { color: var(--text-sub); font-size: 0.92rem; }
+.contact-form { display: grid; gap: 18px; }
+.form-row { display: grid; gap: 6px; }
+.form-row label { font-weight: 700; }
+.form-row input, .form-row select, .form-row textarea { padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); }
+.form-row .invalid { border-color: var(--warn); }
+.error-msg { min-height: 1.3em; color: var(--warn); font-size: 0.88rem; font-weight: 500; }
+.contact-form .button-primary { justify-self: start; }
+@media (max-width: 760px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-section { padding: 40px 5vw; }
+}
