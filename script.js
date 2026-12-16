@@ -1,5 +1,19 @@
 /* script.js : 두 페이지(index.html, contact.html) 공통 동작 */
 
+/* ── 0. 스크롤 등장 효과 (AOS 라이브러리) ──────────────────
+   맨 위에서 먼저 실행합니다. 아래 코드에서 오류가 나거나 AOS 파일을 불러오지 못해도
+   data-aos 가 붙은 내용이 투명한 채로 남아 "하얀 화면"이 되지 않게 하기 위함입니다. */
+if (window.AOS) {
+    AOS.init({
+        duration: 700,
+        once: true,
+        offset: 60,
+        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+} else {
+    document.querySelectorAll('[data-aos]').forEach(function (el) { el.removeAttribute('data-aos'); });
+}
+
 /* ── 1. 다크모드 토글 ──────────────────────────────────────
    흐름: 버튼 클릭(이벤트) → toggleTheme()(함수) → body 의 dark-mode 클래스 추가/제거
          → CSS 의 body.dark-mode { --bg: ... } 가 적용되어 색상 변수 값이 바뀜 */
@@ -26,16 +40,6 @@ menuBtn.addEventListener('click', toggleMenu);
 nav.addEventListener('click', function (e) {                        // 메뉴 항목을 누르면 메뉴 닫기
     if (e.target.tagName === 'A' && nav.classList.contains('open')) toggleMenu();
 });
-
-/* ── 3. 스크롤 등장 효과 (AOS 라이브러리) ─────────────────── */
-if (window.AOS) {
-    AOS.init({
-        duration: 700,
-        once: true,
-        offset: 60,
-        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    });
-}
 
 /* ── 4. 모달 열기/닫기 (도감 카드 모달, 문의 성공 모달 공통) ── */
 let lastFocus = null;                                               // 모달을 열기 전에 눌렀던 요소

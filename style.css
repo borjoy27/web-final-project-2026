@@ -214,3 +214,45 @@ body {
 .modal-box.zoom .modal-thumb-wrap, .modal-box.zoom .hint { margin-bottom: 18px; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
 @media (max-width: 560px) { .pack-swiper { padding: 2px 36px; } }
+
+/* ===== 8. 거래 신뢰 (벤토 그리드) ===== */
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(130px, auto); gap: 14px; }
+.tile { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.tile p { color: var(--text-sub); font-size: 0.92rem; }
+.eyebrow { color: var(--text-sub); font-size: 0.8rem; font-weight: 700; }
+.tile-a { grid-column: 1 / 3; grid-row: 1 / 3; background: linear-gradient(160deg, var(--surface), var(--bg-alt)); }
+.tile-b { grid-column: 3; grid-row: 1; }
+.tile-c { grid-column: 4; grid-row: 1; }
+.tile-d { grid-column: 3 / 5; grid-row: 2; }
+.tile-e { grid-column: 1 / 5; grid-row: 3; }
+
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border: 1.5px solid currentColor; border-radius: 99px; font-size: 0.82rem; font-weight: 700; }
+.badge.ok { color: var(--ok); }
+.badge.warn { color: var(--warn); }
+.mock-listing { display: flex; align-items: center; gap: 18px; margin-top: auto; }
+.mock-card { flex: 0 0 96px; aspect-ratio: 5 / 7; border-radius: 8px; background: linear-gradient(160deg, #ffd873, #e0a526 45%, #9b5de5); box-shadow: 0 8px 18px rgba(20, 25, 60, 0.25); }
+.mock-info { display: grid; flex: 1; gap: 8px; }
+.mock-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); font-size: 0.92rem; }
+.mock-row .grade { color: var(--accent-text); font-size: 1.6rem; line-height: 1; }
+.badge-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.big { font-size: 2.2rem; line-height: 1; }
+.mini-gauge { height: 10px; overflow: hidden; border-radius: 99px; background: var(--line); }
+.mini-gauge i { display: block; height: 100%; background: linear-gradient(90deg, var(--ok), var(--accent)); }
+.dist { display: grid; gap: 8px; }
+.dist div { display: flex; align-items: center; gap: 10px; }
+.dist span { width: 22px; font-size: 0.9rem; font-weight: 700; }
+.dist i { display: block; height: 12px; border-radius: 99px; background: var(--accent); }
+.flow { display: flex; flex-wrap: wrap; gap: 12px; }
+.flow li { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--bg-alt); font-weight: 600; }
+
+/* 태블릿: 4칸 → 2칸 / 모바일: 1칸 */
+@media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .tile-a { grid-column: 1 / 3; grid-row: auto; }
+    .tile-b, .tile-c { grid-column: auto; grid-row: auto; }
+    .tile-d, .tile-e { grid-column: 1 / 3; grid-row: auto; }
+}
+@media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .tile-a, .tile-b, .tile-c, .tile-d, .tile-e { grid-column: 1; }
+}
