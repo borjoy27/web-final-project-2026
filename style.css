@@ -86,3 +86,31 @@ body {
     .main-menu a { padding: 14px 5vw; }
     .login { display: none; }
 }
+
+/* ===== 5. 버튼 + 히어로 ===== */
+.button-primary, .button-secondary {
+    display: inline-block; padding: 12px 22px; border: 1px solid var(--line);
+    border-radius: 999px; font-weight: 600;
+}
+.button-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.button-secondary { background: var(--surface); }
+.button-primary:hover, .button-secondary:hover { filter: brightness(0.95); }
+
+.hero-section { padding: 72px 5vw; }
+.hero-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+.hero-badge { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 99px; background: var(--bg-alt); color: var(--text-sub); font-size: 0.85rem; font-weight: 600; }
+.hero-title { font-size: clamp(1.9rem, 4.5vw, 3rem); line-height: 1.25; letter-spacing: -0.02em; }
+.hero-title strong { color: var(--accent-text); }
+.hero-desc { max-width: 46ch; margin: 16px 0 28px; color: var(--text-sub); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-visual { display: grid; place-items: center; }
+.hero-card {
+    width: min(240px, 60%); aspect-ratio: 5 / 7; border-radius: 16px; transform: rotate(4deg);
+    background: linear-gradient(160deg, #ffd873, #e0a526 45%, #9b5de5);
+    box-shadow: 0 20px 44px rgba(20, 25, 60, 0.3);
+}
+@media (max-width: 760px) {
+    .hero-container { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .hero-card { width: 150px; }
+}

@@ -26,3 +26,13 @@ menuBtn.addEventListener('click', toggleMenu);
 nav.addEventListener('click', function (e) {                        // 메뉴 항목을 누르면 메뉴 닫기
     if (e.target.tagName === 'A' && nav.classList.contains('open')) toggleMenu();
 });
+
+/* ── 3. 스크롤 등장 효과 (AOS 라이브러리) ─────────────────── */
+if (window.AOS) {
+    AOS.init({
+        duration: 700,
+        once: true,
+        offset: 60,
+        disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    });
+}
