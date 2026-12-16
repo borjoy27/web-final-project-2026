@@ -256,3 +256,11 @@ body {
     .bento { grid-template-columns: 1fr; }
     .tile-a, .tile-b, .tile-c, .tile-d, .tile-e { grid-column: 1; }
 }
+
+/* ===== 9. 푸터 (공통) + 동작 줄이기 ===== */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 28px 5vw; border-top: 1px solid var(--line); color: var(--text-sub); font-size: 0.9rem; }
+.footer-links { display: flex; gap: 16px; }
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
