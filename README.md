@@ -107,3 +107,26 @@ AI를 활용하여 서비스의 전체적인 배치와 주요 섹션의 구성�
 
 ### 6. 개선 목표
 AI를 활용한 초기 디자인을 참고 자료로 활용하되, 각 섹션의 역할에 맞는 UI를 직접 설계하고 구현하여 일관성과 차별성을 갖춘 사용자 인터페이스를 완성하는 것을 목표로 한다.
+
+## 6. 코드 설명
+문항 1. JavaScript: 다크모드 토글 흐름
+
+이벤트: 헤더의 `<button id="btn-theme" class="theme-btn">`이 다크모드 토글 버튼입니다. script.js에서 document.querySelector('#btn-theme')로 이 버튼을 선택해 themeBtn 변수에 담았습니다. 그리고 themeBtn.addEventListener('click', toggleTheme)로 클릭 이벤트에 toggleTheme 함수를 연결했습니다. script.js는 index.html과 contact.html에서 모두 불러오기 때문에 두 페이지의 버튼이 같은 방식으로 동작합니다.
+
+함수: 버튼을 누르면 toggleTheme()이 실행됩니다. 이 함수는 먼저 document.body.classList.toggle('dark-mode')로 body에 dark-mode 클래스가 없으면 붙이고, 있으면 뗍니다. 그다음 classList.contains('dark-mode')로 현재 다크모드 여부를 확인하고, 그 결과에 따라 버튼 글자를 '라이트모드' 또는 '다크모드'로 바꿉니다.
+
+클래스 변화: JS가 하는 일은 body의 dark-mode 클래스를 붙였다 떼는 것뿐이며, 색상을 직접 바꾸는 코드는 JS에 없습니다. 첫 클릭에서는 body가 `<body class="dark-mode">`가 되고, 한 번 더 누르면 클래스가 사라집니다.
+
+CSS 연결: style.css의 :root에는 라이트모드 색상 변수가 정의되어 있습니다. 예를 들면 --bg: #f2f4f8, --text: #1a2140입니다. body.dark-mode 규칙은 같은 변수 이름에 어두운 값을 다시 정의합니다. 예를 들면 --bg: #12162b, --text: #eef0fa입니다. 헤더, 카드, 글자 등 대부분의 요소가 background: var(--bg), color: var(--text)처럼 변수를 사용하고 있습니다. 따라서 dark-mode 클래스가 붙으면 변수 값이 바뀌고, 변수를 쓰는 모든 요소의 색상이 한 번에 바뀝니다. 새로고침하면 클래스가 사라져 라이트모드로 돌아갑니다.
+
+문항 2. HTML + CSS: 반응형 영역 (헤더 GNB → 햄버거 메뉴)
+
+HTML 구조: `<header class="site-header">` 안의 `<div class="header-container">`에 세 요소가 들어 있습니다. 첫째는 `<nav class="main-menu" id="nav">`로 메뉴 링크 4개(a 태그)가 있습니다. 둘째는 `<div class="header-actions">`로 다크모드 버튼, 로그인 링크, 시작하기 링크가 있습니다. 셋째는 `<button id="btn-open" class="btn-mobile-menu">☰</button>`로 햄버거 버튼이며 header-actions 안에 있습니다.
+
+기본(PC) 상태: .header-container는 display: flex와 justify-content: space-between을 사용하여 로고, 메뉴, 버튼이 한 줄로 배치됩니다. .main-menu도 display: flex와 gap: 22px로 링크를 가로로 나열합니다. .btn-mobile-menu는 display: none이므로 보이지 않습니다.
+
+미디어쿼리 @media (max-width: 860px)에서 바뀌는 속성: .btn-mobile-menu가 display: none에서 display: block으로 바뀌며, 40×40px 원형 버튼(border-radius: 50%)으로 표시됩니다. .main-menu는 display: flex에서 display: none으로 바뀌어 가로 메뉴가 사라집니다. 동시에 position: absolute, top: 100%, left: 0, right: 0과 flex-direction: column이 지정됩니다. 메뉴가 열렸을 때 헤더 바로 아래에 전체 너비의 세로 목록으로 펼쳐지도록 하기 위한 설정입니다. .main-menu a에는 padding: 14px 5vw가 적용되어 모바일에서 누르기 쉬운 크기가 됩니다. .login은 display: none으로 바뀌어 좁은 화면에서 헤더가 붐비지 않게 합니다.
+
+JS와의 연결: 햄버거 버튼을 누르면 toggleMenu()가 실행됩니다. 이 함수는 nav.classList.toggle('open')으로 메뉴에 open 클래스를 붙였다 떼고, aria-expanded 값과 버튼 글자(☰와 ✕)를 함께 바꿉니다. CSS에는 .main-menu.open { display: flex; }가 있어서, open 클래스가 붙으면 숨겨져 있던 메뉴가 다시 나타납니다.
+
+화면 변화: 화면 너비가 860px보다 넓으면 로고, 가로 메뉴, 다크모드 버튼, 로그인, 시작하기가 한 줄에 표시됩니다. 860px 이하에서는 가로 메뉴와 로그인이 사라지고 오른쪽에 ☰ 버튼이 나타납니다. 버튼을 누르면 헤더 아래로 메뉴가 세로로 펼쳐지고, 버튼을 다시 누르거나 메뉴 항목을 누르면 닫힙니다.
