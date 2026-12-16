@@ -5,48 +5,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AI 진위 판별과 예상 등급 분석으로 더 안전하게! 내 포켓몬 카드 컬렉션 관리부터 개인 간 거래까지 한 번에 시작해 보세요.">
     <title>TGrade | 포켓몬 카드 등급·진위 분석과 도감, 거래</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header class="site-header">
         <div class="header-container">
-            <div class="header-left">
-                <a href="index.html" class="logo">T<span>Grade</span></a>
-            </div>
+            <a href="index.html" class="logo">T<span>Grade</span></a>
 
-            <div class="header-right">
-                <nav class="main-menu" id="nav" aria-label="주요 메뉴">
-                    <a href="#analyze">등급·진위 분석</a>
-                    <a href="#pokedex">도감</a>
-                    <a href="#market">거래소</a>
-                    <a href="contact.html">문의</a>
-                </nav>
+            <nav class="main-menu" id="nav" aria-label="주요 메뉴">
+                <a href="#analyze">등급·진위 분석</a>
+                <a href="#pokedex">도감</a>
+                <a href="#market">거래소</a>
+                <a href="contact.html">문의</a>
+            </nav>
 
-                <button id="btn-theme" type="button" class="icon-btn" aria-label="다크모드 전환">다크모드</button>
+            <div class="header-actions">
+                <button id="btn-theme" type="button" class="theme-btn">다크모드</button>
                 <a href="#none" class="login">로그인</a>
                 <a href="#none" class="signup">시작하기</a>
-                <button id="btn-open" type="button" class="btn-mobile-menu" aria-label="메뉴 열기">☰</button>
+                <button id="btn-open" type="button" class="btn-mobile-menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">☰</button>
             </div>
         </div>
     </header>
 
     <main>
-        <section class="hero-section">
+        <section class="hero-section" id="hero">
             <div class="hero-container">
                 <div class="hero-content" data-aos="fade-up">
                     <span class="hero-badge">AI 기반 포켓몬 TCG 올인원 플랫폼</span>
-
                     <h1 class="hero-title">
-                        감정 맡기기 전에, <br>
+                        감정 맡기기 전에,<br>
                         <strong>내 카드 등급</strong>부터 확인하세요
                     </h1>
-
                     <p class="hero-desc">
-                        카드 사진을 올리면 예상 등급과 진위 여부를 알려주고, <br>
+                        카드 사진을 올리면 예상 등급과 진위 여부를 알려주고,<br>
                         결과는 내 도감에 쌓입니다.
                     </p>
-
                     <div class="hero-actions">
                         <a href="#analyze" class="button-primary">카드 올리고 분석하기</a>
                         <a href="#pokedex" class="button-secondary">도감 둘러보기</a>
@@ -60,44 +57,49 @@
         </section>
 
         <section class="analysis-section" id="analyze">
-            <h2 data-aos="fade-up" class="analysis-title">예상 등급·진위 분석</h2>
-            <p data-aos="fade-up" class="analysis-desc">사진 한 장으로 세 단계가 끝납니다. (콘셉트 시연이며 실제 분석은 동작하지 않습니다)</p>
+            <h2 class="section-title" data-aos="fade-up">예상 등급·진위 분석</h2>
+            <p class="section-desc" data-aos="fade-up">사진 한 장으로 세 단계가 끝납니다. (콘셉트 시연이며 실제 분석은 동작하지 않습니다)</p>
 
             <ol class="analysis-steps">
                 <li class="analysis-step" data-aos="fade-up">
-                    <h3><i data-lucide="upload"></i>이미지 업로드</h3>
+                    <h3><span aria-hidden="true">📤</span> 이미지 업로드</h3>
                     <p>카드 앞면과 뒷면을 촬영해 올립니다.</p>
                 </li>
                 <li class="analysis-step" data-aos="fade-up" data-aos-delay="120">
-                    <h3><i data-lucide="scan-search"></i>이미지 분석</h3>
+                    <h3><span aria-hidden="true">🔍</span> 이미지 분석</h3>
                     <p>센터링, 모서리, 표면 상태를 살펴봅니다.</p>
                 </li>
                 <li class="analysis-step" data-aos="fade-up" data-aos-delay="240">
-                    <h3><i data-lucide="badge-check"></i>결과 확인</h3>
+                    <h3><span aria-hidden="true">✅</span> 결과 확인</h3>
                     <p>예상 등급과 가품 의심 여부를 한 번에 봅니다.</p>
                 </li>
             </ol>
         </section>
 
         <section class="pokedex-section" id="pokedex">
-            <h2 data-aos="fade-up" class="pokedex-title">내 도감과 수집률</h2>
-            <p data-aos="fade-up" class="pokedex-desc">세대와 팩을 고르고 카드를 누르면 카드 정보를 볼 수 있습니다. (샘플 데이터)</p>
+            <h2 class="section-title" data-aos="fade-up">내 도감과 수집률</h2>
+            <p class="section-desc" data-aos="fade-up">세대와 팩을 고르고 카드를 누르면 카드 정보를 볼 수 있습니다. 하트를 누르면 찜한 카드로 모아 볼 수 있습니다. (샘플 데이터)</p>
 
-            <!-- 아래 id들은 script.js가 사용합니다. 이름을 바꾸면 script.js도 함께 바꿔야 합니다. -->
-            <div class="series-tabs" id="seriesTabs" role="tablist" aria-label="세대 선택"></div>
-            <div class="swiper pack-swiper" id="packTabs" aria-label="팩 선택">
+            <div class="series-tabs" id="seriesTabs" role="group" aria-label="세대 선택"></div>
+
+            <div class="swiper pack-swiper" id="packTabs" role="group" aria-label="카드팩 선택">
                 <div class="swiper-wrapper" id="packWrap"></div>
                 <div class="swiper-button-prev pk-prev"></div>
                 <div class="swiper-button-next pk-next"></div>
             </div>
 
             <div class="pokedex-gauge" id="gaugeBlock">
-                <div class="gauge-text"><span id="packName">수집률</span><strong id="gaugeNum">0 / 0</strong></div>
-                <div class="gauge" id="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="gaugeBar"></div></div>
+                <div class="gauge-text">
+                    <span id="packName">수집률</span>
+                    <strong id="gaugeNum">0 / 0</strong>
+                </div>
+                <div class="gauge" role="progressbar" aria-label="수집률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gauge">
+                    <div id="gaugeBar"></div>
+                </div>
             </div>
 
             <div class="pokedex-highlight" id="hlBlock">
-                <h3><i data-lucide="sparkles"></i>RR 이상 하이라이트</h3>
+                <h3 class="sub-title"><span aria-hidden="true">✨</span> RR 이상 하이라이트</h3>
                 <div class="swiper hl-swiper" id="hlSwiper">
                     <div class="swiper-wrapper" id="hlWrap"></div>
                     <div class="swiper-button-prev"></div>
@@ -105,10 +107,12 @@
                 </div>
             </div>
 
-            <h3 class="pokedex-list-title" id="listTitle"></h3>
+            <h3 class="sub-title" id="listTitle">카드 목록</h3>
             <div class="pokedex-search">
-                <label class="search-box"><i data-lucide="search"></i>
-                    <input type="search" id="searchInput" placeholder="카드 이름 검색 (예: 피카츄)" aria-label="카드 이름 검색">
+                <label class="search-box" for="searchInput">
+                    <span class="visually-hidden">카드 이름 검색</span>
+                    <span aria-hidden="true">🔍</span>
+                    <input type="search" id="searchInput" placeholder="카드 이름 검색 (예: 피카츄)">
                 </label>
                 <span id="resultCount"></span>
             </div>
@@ -116,8 +120,8 @@
         </section>
 
         <section class="market-section" id="market">
-            <h2 data-aos="fade-up" class="market-title">거래할 때 믿을 수 있는 정보</h2>
-            <p data-aos="fade-up" class="market-desc">판매 카드의 분석 결과와 판매자의 도감 현황을 한눈에 봅니다. (모든 수치는 예시)</p>
+            <h2 class="section-title" data-aos="fade-up">거래할 때 믿을 수 있는 정보</h2>
+            <p class="section-desc" data-aos="fade-up">판매 카드의 분석 결과와 판매자의 도감 현황을 한눈에 봅니다. (모든 수치는 예시)</p>
 
             <div class="bento">
                 <article class="tile tile-a" data-aos="fade-up">
@@ -128,60 +132,78 @@
                         <div class="mock-info">
                             <b>샘플 카드 · 거래 글 예시</b>
                             <div class="mock-row"><span>예상 등급</span><strong class="grade">9</strong></div>
-                            <div class="mock-row"><span>진위 판단</span><span class="badge ok"><i data-lucide="shield-check"></i>진위 양호</span></div>
+                            <div class="mock-row"><span>진위 판단</span><span class="badge ok"><span aria-hidden="true">✔</span> 진위 양호</span></div>
                             <div class="mock-row"><span>판매자 도감</span><strong>52%</strong></div>
                         </div>
                     </div>
                 </article>
+
                 <article class="tile tile-b" data-aos="fade-up" data-aos-delay="100">
                     <span class="eyebrow">진위 표시</span>
                     <div class="badge-stack">
-                        <span class="badge ok"><i data-lucide="shield-check"></i>진위 양호</span>
-                        <span class="badge warn"><i data-lucide="triangle-alert"></i>가품 의심</span>
+                        <span class="badge ok"><span aria-hidden="true">✔</span> 진위 양호</span>
+                        <span class="badge warn"><span aria-hidden="true">⚠</span> 가품 의심</span>
                     </div>
                     <p>의심되는 카드는 눈에 띄게 표시합니다.</p>
                 </article>
+
                 <article class="tile tile-c" data-aos="fade-up" data-aos-delay="200">
                     <span class="eyebrow">판매자 도감 현황</span>
                     <strong class="big">52%</strong>
                     <div class="mini-gauge" aria-hidden="true"><i style="width:52%"></i></div>
                     <p>꾸준히 수집한 판매자인지 가늠합니다.</p>
                 </article>
+
                 <article class="tile tile-d" data-aos="fade-up">
                     <span class="eyebrow">예상 등급 분포</span>
-                    <div class="dist">
+                    <div class="dist" role="img" aria-label="예상 등급 분포 예시">
                         <div><span>10</span><i style="width:12%"></i></div>
                         <div><span>9</span><i style="width:46%"></i></div>
                         <div><span>8</span><i style="width:30%"></i></div>
                         <div><span>7</span><i style="width:12%"></i></div>
                     </div>
                 </article>
+
                 <article class="tile tile-e" data-aos="fade-up">
                     <span class="eyebrow">거래 전 확인 3단계</span>
                     <ol class="flow">
-                        <li><i data-lucide="scan-search"></i>분석 결과 확인</li>
-                        <li><i data-lucide="library"></i>판매자 도감 확인</li>
-                        <li><i data-lucide="handshake"></i>거래 결정</li>
+                        <li><span aria-hidden="true">🔍</span> 분석 결과 확인</li>
+                        <li><span aria-hidden="true">📚</span> 판매자 도감 확인</li>
+                        <li><span aria-hidden="true">🤝</span> 거래 결정</li>
                     </ol>
                 </article>
             </div>
         </section>
-
     </main>
 
-    <!-- 카드 상세 모달 (도감 카드 클릭 시) -->
     <div class="modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden>
         <div class="modal-box">
-            <button class="close" data-close aria-label="닫기"><i data-lucide="x"></i></button>
+            <button type="button" class="close" data-close aria-label="닫기">✕</button>
             <div class="modal-thumb-wrap">
-                <div class="thumb modal-thumb" id="cmThumb"></div>
-                <button type="button" class="heart" id="cmHeart" aria-pressed="false"></button>
+                <div class="thumb modal-thumb" id="cmThumb" role="button" tabindex="0" aria-label="카드를 크게 보고 입체로 보기"></div>
+                <button type="button" class="heart" id="cmHeart" aria-pressed="false" aria-label="찜하기"></button>
             </div>
             <p class="hint" id="cmHint">카드를 누르면 크게 보고 움직여 볼 수 있어요</p>
-            <h3 id="cmTitle"></h3>
-            <dl id="cmBody"></dl>
-            <button class="btn primary" data-close>확인</button>
+            <h2 class="modal-title" id="cmTitle">카드 정보</h2>
+            <dl class="modal-info" id="cmBody"></dl>
+            <button type="button" class="button-primary" data-close>확인</button>
         </div>
     </div>
+
+    <footer class="site-footer">
+        <nav class="footer-links" aria-label="푸터 메뉴">
+            <a href="index.html">홈</a>
+            <a href="contact.html">문의</a>
+        </nav>
+        <p>© 2026 TGrade. 웹개발 기말 프로젝트 · 카드 데이터와 이미지 출처: 포켓몬코리아 공식 홈페이지 (학습용 시연)</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="dex.js"></script>
 </body>
 </html>
